@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday Lesly</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000000, #2b0a3d);
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Center container */
+
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+        }
+
+        /* Responsive title */
+
+        h1 {
+            font-size: clamp(32px, 6vw, 60px);
+            color: #c084fc;
+            text-shadow: 0 0 15px #9333ea, 0 0 30px #9333ea;
+        }
+
+        /* Responsive text */
+
+        p {
+            font-size: clamp(16px, 3vw, 22px);
+        }
+
+        /* Button */
+
+        button {
+            margin-top: 20px;
+            padding: 14px 30px;
+            font-size: clamp(14px, 3vw, 18px);
+            border: none;
+            border-radius: 30px;
+            background: #9333ea;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #7e22ce;
+            transform: scale(1.05);
+        }
+
+        /* Balloons */
+
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            width: clamp(30px, 8vw, 60px);
+            height: clamp(40px, 10vw, 80px);
+            border-radius: 50%;
+            animation: float 8s linear infinite;
+        }
+
+        .balloon:after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: white;
+            left: 50%;
+            top: 100%;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎉 Happy 19th Birthday Lesly 💜</h1>
+        <p id="msg">Wishing you an amazing birthday filled with happiness.</p>
+        <button onclick="surprise()">Click for a Surprise</button>
+    </div>
+
+    <script>
+
+        function surprise() {
+
+            document.getElementById("msg").innerHTML =
+                "May your 19th year be full of love, success, laughter, and unforgettable memories. Happy Birthday Lesly! 💜🎂";
+
+            createBalloons();
+            createConfetti();
+
+        }
+
+        function createBalloons() {
+
+            for (let i = 0; i < 20; i++) {
+
+                let balloon = document.createElement("div");
+                balloon.className = "balloon";
+
+                balloon.style.left = Math.random() * 100 + "vw";
+
+                let colors = ["#9333ea", "#c084fc", "#ffffff"];
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+                document.body.appendChild(balloon);
+
+            }
+
+        }
+
+        function createConfetti() {
+
+            for (let i = 0; i < 80; i++) {
+
+                let confetti = document.createElement("div");
+                confetti.className = "confetti";
+
+                confetti.style.left = Math.random() * 100 + "vw";
+
+                let colors = ["#9333ea", "#c084fc", "#ffffff"];
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+                document.body.appendChild(confetti);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
